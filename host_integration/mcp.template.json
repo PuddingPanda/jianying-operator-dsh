@@ -1,0 +1,28 @@
+{
+  "mcp-manager": {
+    "servers": {
+      "jianying-operator": {
+        "name": "jianying-operator",
+        "description": "Jianying Operator 本地剪映专业版操作插件（stdio MCP 代理，转发到单例守护进程）",
+        "enabled": true,
+        "transport": "stdio",
+        "command": "{{PYTHON}}",
+        "args": [
+          "-m",
+          "jianying_operator.mcp_server",
+          "--data-dir",
+          "{{DATA_DIR}}",
+          "--client",
+          "dsh"
+        ],
+        "env": {
+          "PYTHONPATH": "{{OPERATOR_ROOT}}",
+          "PYTHONIOENCODING": "utf-8"
+        },
+        "cwd": "{{OPERATOR_ROOT}}",
+        "toolCallTimeoutMs": 360000,
+        "excludeTools": []
+      }
+    }
+  }
+}

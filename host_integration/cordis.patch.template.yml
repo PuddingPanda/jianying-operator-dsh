@@ -1,0 +1,19 @@
+# DSH 静态注册备选（仅在 DSH 未使用 mcp-manager 动态注册时，按本机 cordis.patch.yml 现有格式校准后合并）
+- id: jianying-operator
+  name: jianying-operator
+  type: mcp
+  config:
+    enabled: true
+    transport: stdio
+    command: '{{PYTHON}}'
+    args:
+      - -m
+      - jianying_operator.mcp_server
+      - --data-dir
+      - '{{DATA_DIR}}'
+      - --client
+      - dsh
+    env:
+      PYTHONPATH: '{{OPERATOR_ROOT}}'
+      PYTHONIOENCODING: utf-8
+    cwd: '{{OPERATOR_ROOT}}'
